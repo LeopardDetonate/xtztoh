@@ -1,0 +1,80 @@
+{
+  "schema": "propevolve_reasoning_market_source_v1",
+  "assets": "config/local-assets.json",
+  "tickers": ["NQ", "ES", "GC", "RTY", "YM", "CL", "SI", "ZB", "ZN"],
+  "timeframe_minutes": 3,
+  "cache_root": "cache/chronos2_mask_full_3min_pre2026_v2",
+  "teachers": [
+    {
+      "kind": "expansion",
+      "cache_root": "cache/expansion_teacher_9market_3min_pre2025_v1",
+      "channels": ["long_attempt_probability", "long_clean_retained_given_attempt_probability", "short_attempt_probability", "short_clean_retained_given_attempt_probability"],
+      "loss_weight": 0.2,
+      "entry_search_loss_weight": 0,
+      "entry_search_objective": "raw_probability"
+    },
+    {
+      "kind": "regime",
+      "cache_root": "cache/expansion_anchored_regime_teacher_9market_3min_pre2025_v1",
+      "channels": ["chop_no_trend_probability", "chop_end_transition_probability", "expansion_trend_probability"],
+      "loss_weight": 0.1,
+      "entry_search_loss_weight": 0
+    },
+    {
+      "kind": "trend",
+      "cache_root": "cache/trend_teacher_9market_3min_pre2025_v1",
+      "channels": ["long_launch_probability", "short_launch_probability", "long_conditional_quality", "short_conditional_quality"],
+      "loss_weight": 0,
+      "entry_search_loss_weight": 0
+    },
+    {
+      "kind": "volume",
+      "cache_root": "cache/volume_teacher_9market_3min_pre2025_v1",
+      "channels": ["long_participation_probability", "long_clean_given_participation_probability", "short_participation_probability", "short_clean_given_participation_probability"],
+      "loss_weight": 0.1,
+      "entry_search_loss_weight": 0
+    }
+  ],
+  "observation": {
+    "management_state": "entry_risk_v1",
+    "include_unrealized_r": true,
+    "include_peak_favorable_r": true,
+    "include_giveback_r": true,
+    "include_hold_fraction": true,
+    "include_ratchet_active": true,
+    "include_protected_r": true,
+    "r_scale": 10,
+    "hold_horizon_bars": 120
+  },
+  "challenge": {
+    "profit_target": 6000,
+    "max_loss": 3000,
+    "episode_days": 30,
+    "bars_per_day": 480,
+    "max_position_size": 1,
+    "minimum_mll_headroom": 500,
+    "trailing_mll_lock": true,
+    "terminal_pass_reward": 250,
+    "terminal_blow_reward": -1500,
+    "terminal_timeout_reward": -2,
+    "terminal_pass_speed_reward_per_day": 20,
+    "reward_scale": 1000,
+    "per_trade_risk_dollars": 300,
+    "ratchet_activation_r": 2,
+    "ratchet_giveback_r": 0.5,
+    "mll_proximity_penalty_coefficient": 0.0003,
+    "lead_giveback_penalty_coefficient": 0.0001,
+    "large_win_threshold_r": 2,
+    "large_win_bonus_coefficient": 0.125,
+    "ratchet_lock_floor_r": 2
+  },
+  "point_values": {"NQ": 20, "ES": 50, "GC": 100, "RTY": 50, "YM": 5, "CL": 1000, "SI": 5000, "ZB": 1000, "ZN": 1000},
+  "round_trip_fees": {"NQ": 3.84, "ES": 3.84, "GC": 4.3, "RTY": 3.84, "YM": 3.84, "CL": 4.02, "SI": 4.32, "ZB": 2.76, "ZN": 2.58},
+  "temporal": {
+    "train_start": "2021-01-01",
+    "train_end": "2025-01-01",
+    "validation_start": "2025-01-01",
+    "validation_end": "2026-01-01",
+    "sealed_start": "2026-01-01"
+  }
+}
